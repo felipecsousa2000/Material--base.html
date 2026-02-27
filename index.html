@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>MATERIAL INTERATIVO — Revisão base.html</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>MATERIAL INTERATIVO — Template Engine do Flask (Jinja2)</h1>
+
+<h2>1° Passo - Conteúdo Base</h2>
+
+<pre>
+{% block titulo %}
+{% endblock %}
+    </pre>
+
+    <p><strong>O que representa?</strong></p>
+    <p>É um espaço que pode ser substituído por outro template.</p>
+    <p>Essa parte pode mudar dependendo da página.</p>
+
+    <hr>
+
+    <h3>2° Passo – Bloco de Conteúdo</h3>
+
+    <pre>
+{% block conteudos %}
+{% endblock %}
+    </pre>
+
+    <p><strong>Representa:</strong></p>
+    <ul>
+        <li>O corpo principal da página</li>
+        <li>A área onde cada rota mostra algo diferente</li>
+        <li>A parte que muda de página para página</li>
+    </ul>
+
+    <p><strong>Exemplos:</strong></p>
+    <ul>
+        <li>Home – Nome da página</li>
+        <li>Produtos – Lista de itens</li>
+        <li>Cadastro – Formulário</li>
+    </ul>
+
+    <hr>
+
+    <h3>3° Passo – Sistema de Mensagens Flash</h3>
+
+    <pre>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            &lt;div class="alert alert-{{category}} alert-dismissible fade show" role="alert"&gt;
+                &lt;button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"&gt;
+                &lt;/button&gt;
+                {{message}}
+            &lt;/div&gt;
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+    </pre>
+
+    <hr>
+
+    <h3>4° Passo – Entendendo o with</h3>
+
+    <p><strong>get_flashed_messages()</strong> busca as mensagens armazenadas na sessão.</p>
+
+    <p>Com <strong>with_categories=True</strong>, retorna:</p>
+
+    <pre>
+[("success", "Usuário cadastrado"),
+ ("danger", "Erro no cadastro")]
+    </pre>
+
+    <p>Sem categoria retornaria apenas:</p>
+
+    <pre>
+["Usuário cadastrado", "Erro no cadastro"]
+    </pre>
+
+    <p><strong>O with cria uma variável temporária chamada messages.</strong></p>
+    <p>Depois do {% endwith %}, ela deixa de existir.</p>
+
+    <hr>
+
+    <h3>5° Passo – Verificação</h3>
+
+    <pre>
+{% if messages %}
+    </pre>
+
+    <p>Verifica se existe alguma mensagem.</p>
+    <p>Se não houver mensagens, nada será exibido.</p>
+
+    <hr>
+
+    <h3>6° Passo – Loop</h3>
+
+    <pre>
+{% for category, message in messages %}
+    </pre>
+
+    <p>Separa automaticamente:</p>
+    <ul>
+        <li>category → success, danger, warning...</li>
+        <li>message → Texto da mensagem</li>
+    </ul>
+
+    <hr>
+
+    <h3>7° Passo – Parte Visual com Bootstrap</h3>
+
+    <pre>
+&lt;div class="alert alert-{{category}} alert-dismissible fade show"&gt;
+    </pre>
+
+    <p>Se a categoria for:</p>
+    <ul>
+        <li>success → alert-success</li>
+        <li>danger → alert-danger</li>
+        <li>warning → alert-warning</li>
+        <li>info → alert-info</li>
+    </ul>
+
+    <p>O Bootstrap aplica o estilo automaticamente.</p>
+
+    <hr>
+
+    <h3>8° Passo – Botão de Fechar</h3>
+
+    <pre>
+&lt;button type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close"&gt;
+&lt;/button&gt;
+    </pre>
+
+    <p>Permite que o usuário feche a mensagem.</p>
+
+
+<hr>
+
+<h2>ATIVIDADE — Responder com Código</h2>
+
+<div class="questao">
+<p>1) Qual linha cria um bloco reutilizável para definir o título?</p>
+<input type="text" data-resposta="{% block titulo %}">
+</div>
+
+<div class="questao">
+<p>2) Qual linha fecha o bloco responsável pelo conteúdo principal?</p>
+<input type="text" data-resposta="{% endblock %}">
+</div>
+
+<div class="questao">
+<p>3) Qual linha captura as mensagens enviadas pelo flash() com categoria?</p>
+<input type="text" data-resposta="{% with messages = get_flashed_messages(with_categories=true) %}">
+</div>
+
+<div class="questao">
+<p>4) Qual linha verifica se existem mensagens?</p>
+<input type="text" data-resposta="{% if messages %}">
+</div>
+
+<div class="questao">
+<p>5) Qual linha percorre todas as mensagens?</p>
+<input type="text" data-resposta="{% for category, message in messages %}">
+</div>
+
+<div class="questao">
+<p>6) Qual linha exibe o texto da mensagem?</p>
+<input type="text" data-resposta="{{ message }}">
+</div>
+
+<div class="questao">
+<p>7) Qual linha permite fechar o alerta?</p>
+<textarea data-resposta='<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">'></textarea>
+</div>
+
+<div class="questao">
+<p>8) Qual linha encerra o laço de repetição?</p>
+<input type="text" data-resposta="{% endfor %}">
+</div>
+
+<div class="questao">
+<p>9) Qual linha encerra o escopo do with?</p>
+<input type="text" data-resposta="{% endwith %}">
+</div>
+
+<button id="btnCorrigir">Corrigir</button>
+
+<p id="resultado"></p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
